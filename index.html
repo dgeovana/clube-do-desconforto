@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Clube do Desconforto — Thriller Psicológico & Y2K Scrapbook</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root {
+--bg-main: #2e2545;
+--bg-grid: rgba(233, 213, 255, 0.08);
+--bg-card: #3d325c;
+--bg-card-alt: #473a6b;
+--bg-nav: rgba(46, 37, 69, 0.92);
+--text-main: #fdf4ff;
+--text-soft: #f3e8ff;
+--accent-lilac: #e9d5ff;
+--accent-pink: #ffb3d9;
+--accent-mint: #a7f3d0;
+--accent-vanilla: #fde68a;
+--border-soft: rgba(233, 213, 255, 0.35);
+--shadow-scrap: rgba(25, 18, 42, 0.65);
+--shadow-ambient: rgba(17, 12, 30, 0.35);
+}
+
+html[data-theme="light"] {
+--bg-main: #f5f0ff;
+--bg-grid: rgba(124, 58, 237, 0.08);
+--bg-card: #ffffff;
+--bg-card-alt: #faf5ff;
+--bg-nav: rgba(245, 240, 255, 0.94);
+--text-main: #2e2545;
+--text-soft: #4c3f6b;
+--accent-lilac: #7c3aed;
+--accent-pink: #db2777;
+--accent-mint: #059669;
+--accent-vanilla: #d97706;
+--border-soft: rgba(124, 58, 237, 0.28);
+--shadow-scrap: rgba(124, 58, 237, 0.22);
+--shadow-ambient: rgba(46, 37, 69, 0.08);
+}
+
+* {
+box-sizing: border-box;
+}
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+margin: 0;
+background-color: var(--bg-main);
+background-image:
+linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+background-size: 28px 28px;
+color: var(--text-main);
+font-family: 'Plus Jakarta Sans', sans-serif;
+min-height: 100vh;
+transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.font-display {
+font-family: 'Fredoka', sans-serif;
+}
+
+.font-hand {
+font-family: 'Caveat', cursive;
+}
+
+/* Cards estilo scrapbook com sombra de adesivo */
+.scrap-card {
+background: var(--bg-card);
+border: 2px solid var(--border-soft);
+border-radius: 1.25rem;
+box-shadow: 0 6px 0 var(--shadow-scrap), 0 12px 24px var(--shadow-ambient);
+position: relative;
+transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.scrap-card-alt {
+background: var(--bg-card-alt);
+border: 2px solid var(--border-soft);
+border-radius: 1.25rem;
+box-shadow: 0 6px 0 var(--shadow-scrap), 0 12px 24px var(--shadow-ambient);
+position: relative;
+transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Ajustes de contraste automático no Modo Claro */
+html[data-theme="light"] .text-\[\#fdf4ff\],
+html[data-theme="light"] .text-\[\#fdf2f8\] {
+color: var(--text-main) !important;
+}
+html[data-theme="light"] .text-\[\#f3e8ff\],
+html[data-theme="light"] .text-\[\#f3e8ff\]\/80,
+html[data-theme="light"] .text-\[\#e9d5ff\]\/80,
+html[data-theme="light"] .text-\[\#e9d5ff\]\/75 {
+color: var(--text-soft) !important;
+}
+html[data-theme="light"] .text-\[\#e9d5ff\] {
+color: var(--accent-lilac) !important;
+}
+html[data-theme="light"] .text-\[\#ffb3d9\] {
+color: var(--accent-pink) !important;
+}
+html[data-theme="light"] .text-\[\#a7f3d0\] {
+color: var(--accent-mint) !important;
+}
+html[data-theme="light"] .text-\[\#fde68a\] {
+color: var(--accent-vanilla) !important;
+}
+html[data-theme="light"] .bg-\[\#2e2545\],
+html[data-theme="light"] .bg-\[\#2e2545\]\/80 {
+background-color: #f3e8ff !important;
+color: var(--text-main) !important;
+}
+html[data-theme="light"] .bg-\[\#3d325c\],
+html[data-theme="light"] .bg-\[\#473a6b\],
+html[data-theme="light"] .bg-\[\#4a3c6e\] {
+background-color: #ffffff !important;
+color: var(--text-main) !important;
+}
+html[data-theme="light"] input,
+html[data-theme="light"] textarea,
+html[data-theme="light"] select {
+background-color: #ffffff !important;
+color: #2e2545 !important;
+border-color: rgba(124, 58, 237, 0.35) !important;
+}
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder {
+color: rgba(76, 63, 107, 0.6) !important;
+}
+html[data-theme="light"] .tab-btn-active {
+background: #db2777 !important;
+color: #ffffff !important;
+border-color: #7c3aed !important;
+}
+html[data-theme="light"] .filter-btn-active {
+background: #7c3aed !important;
+color: #ffffff !important;
+border-color: #5b21b6 !important;
+}
+html[data-theme="light"] .washi-tape {
+opacity: 0.65;
+}
+
+/* Fitas washi decorativas SEMPRE sem bloquear cliques */
+.washi-tape {
+position: absolute;
+width: 86px;
+height: 22px;
+top: -11px;
+left: 50%;
+transform: translateX(-50%) rotate(-2deg);
+border-radius: 4px;
+pointer-events: none !important;
+z-index: 1;
+opacity: 0.78;
+border-left: 2px dashed rgba(255, 255, 255, 0.35);
+border-right: 2px dashed rgba(255, 255, 255, 0.35);
+}
+
+.washi-pink { background: rgba(255, 179, 217, 0.55); }
+.washi-lilac { background: rgba(233, 213, 255, 0.55); }
+.washi-mint { background: rgba(167, 243, 208, 0.5); }
+.washi-vanilla { background: rgba(253, 230, 138, 0.55); }
+
+/* Garante que nenhum enfeite roube o clique */
+.decor-only {
+pointer-events: none !important;
+user-select: none;
+}
+
+/* Navegação sticky */
+.sticky-nav {
+position: sticky;
+top: 0;
+z-index: 50;
+background: var(--bg-nav);
+backdrop-filter: blur(10px);
+border-bottom: 2px solid var(--border-soft);
+transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.tab-btn {
+cursor: pointer;
+white-space: nowrap;
+transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+position: relative;
+z-index: 10;
+}
+
+.tab-btn:hover {
+transform: translateY(-1px);
+}
+
+.tab-btn-active {
+background: var(--accent-pink) !important;
+color: #2e2545 !important;
+border-color: #fdf4ff !important;
+box-shadow: 0 3px 0 rgba(25, 18, 42, 0.75);
+}
+
+.filter-btn-active {
+background: var(--accent-lilac) !important;
+color: #2e2545 !important;
+border-color: #fdf4ff !important;
+}
+
+/* Scrollbar discreta nas abas no celular */
+.no-scrollbar::-webkit-scrollbar {
+display: none;
+}
+.no-scrollbar {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
+
+/* Animação do Oráculo */
+@keyframes popIn {
+0% { transform: scale(0.95); opacity: 0; }
+100% { transform: scale(1); opacity: 1; }
+}
+.animate-pop {
+animation: popIn 0.28s ease-out;
+}
+
+/* Toast de feedback (sem alert/confirm) */
+#toast {
+position: fixed;
+bottom: 20px;
+right: 20px;
+z-index: 100;
+pointer-events: none;
+opacity: 0;
+transform: translateY(12px);
+transition: opacity 0.25s ease, transform 0.25s ease;
+}
+#toast.show {
+opacity: 1;
+transform: translateY(0);
+}
+</style>
+</head>
+<body class="antialiased selection:bg-[#ffb3d9] selection:text-[#2e2545]">
+
+<!-- Cabeçalho Scrapbook -->
+<header class="max-w-[1400px] mx-auto px-4 sm:px-6 pt-6 pb-4">
+<div class="scrap-card-alt p-5 sm:p-7 overflow-hidden">
+<div class="washi-tape washi-pink"></div>
+<span class="decor-only hidden sm:block absolute right-6 top-4 text-5xl opacity-25 rotate-12">🌙</span>
+<span class="decor-only hidden sm:block absolute right-20 bottom-3 text-3xl opacity-25 -rotate-12">✨</span>
+
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 relative z-10">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2e2545] border border-[#e9d5ff]/40 text-[#a7f3d0] text-xs font-bold uppercase tracking-wider mb-2">
+<span>Clube Literário</span>
+<span>•</span>
+<span>Thriller Psicológico</span>
+<span>•</span>
+<span>Y2K Scrapbook</span>
+</div>
+<h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#fdf4ff]">
+Clube do <span class="text-[#ffb3d9]">Desconforto</span>
+</h1>
+<p class="text-sm sm:text-base text-[#f3e8ff] mt-1 max-w-2xl">
+Dossiê interativo de thrillers escritos por mulheres — leitura fluida, reviravoltas, nível de tensão e acolhimento psicológico sem estigma.
+</p>
+</div>
+
+<div class="flex flex-wrap gap-2">
+<div class="px-3.5 py-2 rounded-xl bg-[#2e2545] border border-[#e9d5ff]/35 text-xs font-semibold text-[#e9d5ff]">
+📚 <span id="header-book-count">18</span> livros no dossiê
+</div>
+<div class="px-3.5 py-2 rounded-xl bg-[#2e2545] border border-[#ffb3d9]/35 text-xs font-semibold text-[#ffb3d9]">
+👩‍💻 13 autoras mulheres
+</div>
+<div class="px-3.5 py-2 rounded-xl bg-[#2e2545] border border-[#a7f3d0]/35 text-xs font-semibold text-[#a7f3d0]">
+🧠 10 fichas psicológicas
+</div>
+</div>
+</div>
+</div>
+</header>
+
+<!-- Navegação Sticky (8 Abas) -->
+<nav class="sticky-nav" aria-label="Abas do Clube do Desconforto">
+<div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-3">
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+<button type="button" data-tab="mural" class="tab-btn tab-btn-active px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-[#e9d5ff]/40 bg-[#3d325c] text-[#fdf4ff]">
+Mural de Resenhas
+</button>
+<button type="button" data-tab="quiz" class="tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-[#ffb3d9]/50 bg-[#3d325c] text-[#ffb3d9]">
+🔮 Teste de Leitura
+</button>
+<button type="button" data-tab="autoras" class="tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-[#e9d5ff]/40 bg-[#3d325c] text-[#fdf4ff]">
+Mini Bio das Autoras
+</button>
+<button type="button" data-tab="oraculo" class="tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-[#e9d5ff]/40 bg-[#3d325c] text-[#fdf4ff]">
+Oráculo do Desconforto
+</button>
+<button type="button" data-tab="kindle" class="tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-[#e9d5ff]/40 bg-[#3d325c] text-[#fdf4ff]">
+Radar Kindle / KU
+</button>
+<button type="button" data-tab="teorias" class="tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-[#e9d5ff]/40 bg-[#3d325c] text-[#fdf4ff]">
+Quadro de Teorias
+</button>
+<button type="button" data-tab="diario" class="tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-[#e9d5ff]/40 bg-[#3d325c] text-[#fdf4ff]">
+Diário Rápido
+</button>
+<button type="button" data-tab="pesquisa" class="tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-[#e9d5ff]/40 bg-[#3d325c] text-[#fdf4ff]">
+Pesquisa &amp; Resenhas
+</button>
+<button type="button" data-tab="dossie" class="tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-[#e9d5ff]/40 bg-[#3d325c] text-[#fdf4ff]">
+Dossiê Psicológico
+</button>
+</div>
+</div>
+</nav>
+
+<!-- Conteúdo Principal -->
+<main class="max-w-[1400px] mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+<!-- ABA 1: MURAL DE RESENHAS -->
+<section id="tab-mural" class="tab-panel space-y-6">
+<!-- Critérios de Nível de Thriller -->
+<div class="scrap-card p-5">
+<div class="washi-tape washi-mint"></div>
+<h2 class="font-display text-xl font-bold text-[#e9d5ff] mb-3">Critérios de Nível de Thriller</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+<div class="p-3.5 rounded-xl bg-[#2e2545] border border-[#a7f3d0]/40">
+<span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#a7f3d0] text-[#2e2545] mb-1.5">Leve</span>
+<p class="text-[#f3e8ff]">Tensão focada em mistério/suspense, ritmo fluido, pouca ou nenhuma violência gráfica.</p>
+</div>
+<div class="p-3.5 rounded-xl bg-[#2e2545] border border-[#fde68a]/40">
+<span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#fde68a] text-[#2e2545] mb-1.5">Moderado</span>
+<p class="text-[#f3e8ff]">Jogos mentais, paranoia, manipulação emocional, reviravoltas tensas sem excesso de crueldade gráfica.</p>
+</div>
+<div class="p-3.5 rounded-xl bg-[#2e2545] border border-[#ffb3d9]/40">
+<span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#ffb3d9] text-[#2e2545] mb-1.5">Pesado</span>
+<p class="text-[#f3e8ff]">Alto desconforto psicológico, violência (física ou emocional) marcante e temas mais sombrios.</p>
+</div>
+</div>
+</div>
+
+<!-- Barra de Backup + Busca + Filtros -->
+<div class="scrap-card-alt p-5 space-y-4">
+<div class="washi-tape washi-vanilla"></div>
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+<div class="flex flex-wrap items-center gap-2">
+<button
+type="button"
+id="btn-theme-toggle"
+class="cursor-pointer px-3.5 py-2 rounded-xl bg-[#2e2545] border-2 border-[#ffb3d9]/55 text-xs font-bold text-[#ffb3d9] hover:opacity-90 transition inline-flex items-center gap-1.5"
+aria-label="Alternar modo claro e escuro"
+>
+🌙 Escuro
+</button>
+<div class="px-3.5 py-2 rounded-xl bg-[#2e2545] border border-[#e9d5ff]/35 text-xs font-semibold text-[#e9d5ff]">
+📚 <span id="header-book-count">18</span> livros no dossiê
+</div>
+<div class="px-3.5 py-2 rounded-xl bg-[#2e2545] border border-[#ffb3d9]/35 text-xs font-semibold text-[#ffb3d9]">
+👩‍💻 13 autoras mulheres
+</div>
+<div class="px-3.5 py-2 rounded-xl bg-[#2e2545] border border-[#a7f3d0]/35 text-xs font-semibold text-[#a7f3d0]">
+🧠 10 fichas psicológicas
+</div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-3 pt-2 border-t border-[#e9d5ff]/20">
+<div class="lg:col-span-4">
+<input
+type="text"
+id="mural-search"
+placeholder="Buscar livro, autora ou palavra-chave..."
+class="w-full px-4 py-2.5 rounded-xl bg-[#2e2545] border-2 border-[#e9d5ff]/30 text-[#fdf4ff] placeholder-[#e9d5ff]/55 text-sm focus:outline-none focus:border-[#ffb3d9]"
+/>
+</div>
+<div class="lg:col-span-8 flex flex-wrap items-center gap-2">
+<span class="text-xs font-bold text-[#e9d5ff] mr-1">Nível:</span>
+<button type="button" data-level-filter="Todos" class="level-filter-btn filter-btn-active cursor-pointer px-3 py-1.5 rounded-full text-xs font-bold border border-[#e9d5ff]/40 bg-[#2e2545] text-[#fdf4ff]">Todos</button>
+<button type="button" data-level-filter="Leve" class="level-filter-btn cursor-pointer px-3 py-1.5 rounded-full text-xs font-bold border border-[#a7f3d0]/50 bg-[#2e2545] text-[#a7f3d0]">Leve</button>
+<button type="button" data-level-filter="Moderado" class="level-filter-btn cursor-pointer px-3 py-1.5 rounded-full text-xs font-bold border border-[#fde68a]/50 bg-[#2e2545] text-[#fde68a]">Moderado</button>
+<button type="button" data-level-filter="Pesado" class="level-filter-btn cursor-pointer px-3 py-1.5 rounded-full text-xs font-bold border border-[#ffb3d9]/50 bg-[#2e2545] text-[#ffb3d9]">Pesado</button>
+</div>
+</div>
+
+<div class="flex flex-wrap items-center gap-2">
+<span class="text-xs font-bold text-[#ffb3d9] mr-1">Vibe:</span>
+<button type="button" data-tag-filter="Todas" class="tag-filter-btn filter-btn-active cursor-pointer px-3 py-1.5 rounded-full text-xs font-bold border border-[#e9d5ff]/40 bg-[#2e2545] text-[#fdf4ff]">Todas</button>
+<button type="button" data-tag-filter="Tensão Máxima" class="tag-filter-btn cursor-pointer px-3 py-1.5 rounded-full text-xs font-bold border border-[#e9d5ff]/40 bg-[#2e2545] text-[#fdf4ff]">Tensão Máxima</button>
+<button type="button" data-tag-filter="Twist de Cair o Queixo" class="tag-filter-btn cursor-pointer px-3 py-1.5 rounded-full text-xs font-bold border border-[#e9d5ff]/40 bg-[#2e2545] text-[#fdf4ff]">Twist de Cair o Queixo</button>
+<button type="button" data-tag-filter="Leitura Rápida" class="tag-filter-btn cursor-pointer px-3 py-1.5 rounded-full text-xs font-bold border border-[#e9d5ff]/40 bg-[#2e2545] text-[#fdf4ff]">Leitura Rápida</button>
+<button type="button" data-tag-filter="Desconforto Puro" class="tag-filter-btn cursor-pointer px-3 py-1.5 rounded-full text-xs font-bold border border-[#e9d5ff]/40 bg-[#2e2545] text-[#fdf4ff]">Desconforto Puro</button>
+</div>
+</div>
+
+<!-- Grade de Livros -->
+<div id="mural-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+</section>
+
+<!-- NOVA ABA: TESTE DE LEITURA -->
+<section id="tab-quiz" class="tab-panel hidden space-y-6">
+<div class="scrap-card-alt p-5 sm:p-7 max-w-4xl mx-auto">
+<div class="washi-tape washi-pink"></div>
+<div class="text-center mb-6">
+<span class="inline-block px-3 py-1 rounded-full bg-[#2e2545] border border-[#ffb3d9]/40 text-[#ffb3d9] text-xs font-bold uppercase tracking-wider mb-2">
+Match Literário do Dia
+</span>
+<h2 class="font-display text-2xl sm:text-3xl font-bold text-[#fdf4ff]">
+🔮 Teste de Leitura: qual thriller combina com você agora?
+</h2>
+<p class="text-sm text-[#f3e8ff] mt-1.5">
+Responda 4 perguntinhas rápidas e descubra o seu match ideal entre os 18 livros do nosso clube.
+</p>
+</div>
+
+<div id="quiz-questions" class="space-y-6">
+<!-- Pergunta 1 -->
+<div class="bg-[#2e2545]/80 p-4 sm:p-5 rounded-2xl border border-[#e9d5ff]/25">
+<h3 class="font-display text-base sm:text-lg font-bold text-[#fde68a] mb-3">
+1. Qual nível de tensão você aguenta hoje?
+</h3>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+<button type="button" data-quiz-q="level" data-quiz-val="Leve" class="quiz-option-btn cursor-pointer p-3 rounded-xl border-2 border-[#e9d5ff]/30 bg-[#3d325c] text-left hover:border-[#a7f3d0] transition">
+<span class="block text-sm font-bold text-[#a7f3d0]">Leve</span>
+<span class="block text-xs text-[#f3e8ff]/80 mt-0.5">Mistério fluido, sem peso excessivo</span>
+</button>
+<button type="button" data-quiz-q="level" data-quiz-val="Moderado" class="quiz-option-btn cursor-pointer p-3 rounded-xl border-2 border-[#e9d5ff]/30 bg-[#3d325c] text-left hover:border-[#fde68a] transition">
+<span class="block text-sm font-bold text-[#fde68a]">Moderado</span>
+<span class="block text-xs text-[#f3e8ff]/80 mt-0.5">Paranoia e jogos mentais na medida</span>
+</button>
+<button type="button" data-quiz-q="level" data-quiz-val="Pesado" class="quiz-option-btn cursor-pointer p-3 rounded-xl border-2 border-[#e9d5ff]/30 bg-[#3d325c] text-left hover:border-[#ffb3d9] transition">
+<span class="block text-sm font-bold text-[#ffb3d9]">Pesado</span>
+<span class="block text-xs text-[#f3e8ff]/80 mt-0.5">Desconforto intenso e temas sombrios</span>
+</button>
+</div>
+</div>
+
+<!-- Pergunta 2 -->
+<div class="bg-[#2e2545]/80 p-4 sm:p-5 rounded-2xl border border-[#e9d5ff]/25">
+<h3 class="font-display text-base sm:text-lg font-bold text-[#fde68a] mb-3">
+2. Qual cenário mais te puxa agora?
+</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+<button type="button" data-quiz-q="setting" data-quiz-val="domestico" class="quiz-option-btn cursor-pointer p-3 rounded-xl border-2 border-[#e9d5ff]/30 bg-[#3d325c] text-left hover:border-[#ffb3d9] transition">
+<span class="block text-sm font-bold text-[#fdf4ff]">Doméstico / Vizinhança</span>
+<span class="block text-xs text-[#f3e8ff]/80 mt-0.5">Casas perfeitas, casais e segredos de família</span>
+</button>
+<button type="button" data-quiz-q="setting" data-quiz-val="investigacao" class="quiz-option-btn cursor-pointer p-3 rounded-xl border-2 border-[#e9d5ff]/30 bg-[#3d325c] text-left hover:border-[#ffb3d9] transition">
+<span class="block text-sm font-bold text-[#fdf4ff]">Investigação / Escola</span>
+<span class="block text-xs text-[#f3e8ff]/80 mt-0.5">Pistas, dossiês e segredos no ambiente escolar</span>
+</button>
+<button type="button" data-quiz-q="setting" data-quiz-val="isolado" class="quiz-option-btn cursor-pointer p-3 rounded-xl border-2 border-[#e9d5ff]/30 bg-[#3d325c] text-left hover:border-[#ffb3d9] transition">
+<span class="block text-sm font-bold text-[#fdf4ff]">Isolado / Sombrio</span>
+<span class="block text-xs text-[#f3e8ff]/80 mt-0.5">Ilhas, mansões na neve ou cidades pequenas</span>
+</button>
+<button type="button" data-quiz-q="setting" data-quiz-val="urbano" class="quiz-option-btn cursor-pointer p-3 rounded-xl border-2 border-[#e9d5ff]/30 bg-[#3d325c] text-left hover:border-[#ffb3d9] transition">
+<span class="block text-sm font-bold text-[#fdf4ff]">Jogos Mentais / Urbano</span>
+<span class="block text-xs text-[#f3e8ff]/80 mt-0.5">Obsessão, memória falha e desconfiança</span>
+</button>
+</div>
+</div>
+
+<!-- Pergunta 3 -->
+<div class="bg-[#2e2545]/80 p-4 sm:p-5 rounded-2xl border border-[#e9d5ff]/25">
+<h3 class="font-display text-base sm:text-lg font-bold text-[#fde68a] mb-3">
+3. Qual ritmo combina com o seu tempo?
+</h3>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+<button type="button" data-quiz-q="pace" data-quiz-val="rapido" class="quiz-option-btn cursor-pointer p-3 rounded-xl border-2 border-[#e9d5ff]/30 bg-[#3d325c] text-left hover:border-[#a7f3d0] transition">
+<span class="block text-sm font-bold text-[#fdf4ff]">Rápido</span>
+<span class="block text-xs text-[#f3e8ff]/80 mt-0.5">Capítulos curtos para devorar logo</span>
+</button>
+<button type="button" data-quiz-q="pace" data-quiz-val="equilibrado" class="quiz-option-btn cursor-pointer p-3 rounded-xl border-2 border-[#e9d5ff]/30 bg-[#3d325c] text-left hover:border-[#fde68a] transition">
+<span class="block text-sm font-bold text-[#fdf4ff]">Equilibrado</span>
+<span class="block text-xs text-[#f3e8ff]/80 mt-0.5">Suspense crescente sem pressa</span>
+</button>
+<button type="button" data-quiz-q="pace" data-quiz-val="lento" class="quiz-option-btn cursor-pointer p-3 rounded-xl border-2 border-[#e9d5ff]/30 bg-[#3d325c] text-left hover:border-[#ffb3d9] transition">
+<span class="block text-sm font-bold text-[#fdf4ff]">Lento e atmosférico</span>
+<span class="block text-xs text-[#f3e8ff]/80 mt-0.5">Denso, psicológico e perturbador</span>
+</button>
+</div>
+</div>
+
+<!-- Pergunta 4 -->
+<div class="bg-[#2e2545]/80 p-4 sm:p-5 rounded-2xl border border-[#e9d5ff]/25">
+<h3 class="font-display text-base sm:text-lg font-bold text-[#fde68a] mb-3">
+4. Que sensação você quer no final?
+</h3>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+<button type="button" data-quiz-q="ending" data-quiz-val="twist" class="quiz-option-btn cursor-pointer p-3 rounded-xl border-2 border-[#e9d5ff]/30 bg-[#3d325c] text-left hover:border-[#ffb3d9] transition">
+<span class="block text-sm font-bold text-[#fdf4ff]">Plot twist de cair o queixo</span>
+<span class="block text-xs text-[#f3e8ff]/80 mt-0.5">Quero ficar chocada com a virada</span>
+</button>
+<button type="button" data-quiz-q="ending" data-quiz-val="psicologico" class="quiz-option-btn cursor-pointer p-3 rounded-xl border-2 border-[#e9d5ff]/30 bg-[#3d325c] text-left hover:border-[#e9d5ff] transition">
+<span class="block text-sm font-bold text-[#fdf4ff]">Tensão psicológica profunda</span>
+<span class="block text-xs text-[#f3e8ff]/80 mt-0.5">Quero refletir sobre a mente humana</span>
+</button>
+<button type="button" data-quiz-q="ending" data-quiz-val="misterio" class="quiz-option-btn cursor-pointer p-3 rounded-xl border-2 border-[#e9d5ff]/30 bg-[#3d325c] text-left hover:border-[#a7f3d0] transition">
+<span class="block text-sm font-bold text-[#fdf4ff]">Mistério envolvente com fôlego</span>
+<span class="block text-xs text-[#f3e8ff]/80 mt-0.5">Adrenalina gostosa sem pesadelos</span>
+</button>
+</div>
+</div>
+
+<div class="text-center pt-2">
+<button type="button" id="btn-quiz-submit" class="cursor-pointer px-8 py-3.5 rounded-2xl bg-[#ffb3d9] text-[#2e2545] font-display font-bold text-lg shadow-[0_5px_0_rgba(25,18,42,0.75)] hover:opacity-95 active:translate-y-0.5 transition">
+Descobrir minha leitura ✨
+</button>
+</div>
+</div>
+
+<!-- Resultado do Quiz -->
+<div id="quiz-result" class="hidden space-y-6 animate-pop"></div>
+</div>
+</section>
+
+<!-- ABA 2: MINI BIO DAS AUTORAS -->
+<section id="tab-autoras" class="tab-panel hidden space-y-6">
+<div class="scrap-card p-5 sm:p-6">
+<div class="washi-tape washi-lilac"></div>
+<h2 class="font-display text-2xl font-bold text-[#ffb3d9]">Mini Bio das Autoras</h2>
+<p class="text-sm text-[#f3e8ff] mt-1">
+Conheça a formação, nacionalidade e a marca registrada das mulheres que assinam os 18 livros do nosso clube.
+</p>
+</div>
+<div id="authors-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+</section>
+
+<!-- ABA 3: ORÁCULO DO DESCONFORTO -->
+<section id="tab-oraculo" class="tab-panel hidden space-y-6">
+<div class="scrap-card-alt p-6 sm:p-8 text-center max-w-3xl mx-auto">
+<div class="washi-tape washi-pink"></div>
+<h2 class="font-display text-2xl sm:text-3xl font-bold text-[#fde68a]">Oráculo do Desconforto 🔮</h2>
+<p class="text-sm sm:text-base text-[#f3e8ff] mt-2 mb-5">
+Não sabe qual thriller começar hoje? Escolha o nível de intensidade e deixe o oráculo sortear sua próxima leitura!
+</p>
+<div class="flex flex-wrap justify-center gap-2 mb-5">
+<label class="text-xs font-bold text-[#e9d5ff] w-full mb-1">Filtrar sorteio por nível:</label>
+<select id="oracle-level" class="px-4 py-2.5 rounded-xl bg-[#2e2545] border-2 border-[#e9d5ff]/40 text-[#fdf4ff] text-sm font-semibold focus:outline-none focus:border-[#ffb3d9]">
+<option value="Todos">Qualquer nível (Leve, Moderado ou Pesado)</option>
+<option value="Leve">Apenas Leve</option>
+<option value="Moderado">Apenas Moderado</option>
+<option value="Pesado">Apenas Pesado</option>
+</select>
+<button type="button" id="btn-oracle-draw" class="cursor-pointer px-6 py-2.5 rounded-xl bg-[#ffb3d9] text-[#2e2545] font-display font-bold text-base shadow-[0_4px_0_rgba(25,18,42,0.75)] hover:opacity-95 active:translate-y-0.5 transition">
+Sortear Livro ✨
+</button>
+</div>
+<div id="oracle-result" class="text-left"></div>
+</div>
+</section>
+
+<!-- ABA 4: RADAR KINDLE / KU -->
+<section id="tab-kindle" class="tab-panel hidden space-y-6">
+<div class="scrap-card p-5 sm:p-6">
+<div class="washi-tape washi-mint"></div>
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+<div>
+<h2 class="font-display text-2xl font-bold text-[#a7f3d0]">Radar Kindle / Kindle Unlimited</h2>
+<p class="text-sm text-[#f3e8ff] mt-1">
+Acompanhe quais títulos do clube estão marcados como disponíveis no KU e alterne rapidamente o seu status de leitura.
+</p>
+</div>
+<label class="inline-flex items-center gap-2 cursor-pointer bg-[#2e2545] px-4 py-2 rounded-xl border border-[#a7f3d0]/40 text-xs font-bold text-[#a7f3d0]">
+<input type="checkbox" id="ku-only-toggle" class="accent-[#a7f3d0] w-4 h-4" />
+Mostrar apenas KU
+</label>
+</div>
+</div>
+<div id="kindle-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+</section>
+
+<!-- ABA 5: QUADRO DE TEORIAS -->
+<section id="tab-teorias" class="tab-panel hidden space-y-6">
+<div class="scrap-card-alt p-5 sm:p-6">
+<div class="washi-tape washi-vanilla"></div>
+<h2 class="font-display text-2xl font-bold text-[#fde68a]">Quadro de Teorias &amp; Palpites</h2>
+<p class="text-sm text-[#f3e8ff] mt-1 mb-4">
+Registre suas suspeitas antes de chegar ao plot twist! Tudo fica salvo automaticamente no seu navegador.
+</p>
+<form id="theory-form" class="grid grid-cols-1 md:grid-cols-12 gap-3">
+<input type="text" id="theory-book" required placeholder="Nome do livro" class="md:col-span-4 px-4 py-2.5 rounded-xl bg-[#2e2545] border-2 border-[#e9d5ff]/30 text-[#fdf4ff] placeholder-[#e9d5ff]/55 text-sm focus:outline-none focus:border-[#fde68a]" />
+<input type="text" id="theory-text" required placeholder="Sua teoria ou suspeito principal..." class="md:col-span-6 px-4 py-2.5 rounded-xl bg-[#2e2545] border-2 border-[#e9d5ff]/30 text-[#fdf4ff] placeholder-[#e9d5ff]/55 text-sm focus:outline-none focus:border-[#fde68a]" />
+<button type="submit" class="md:col-span-2 cursor-pointer px-4 py-2.5 rounded-xl bg-[#fde68a] text-[#2e2545] font-bold text-sm hover:opacity-90 transition">
++ Prender Post-it
+</button>
+</form>
+</div>
+<div id="theories-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+</section>
+
+<!-- ABA 6: DIÁRIO RÁPIDO -->
+<section id="tab-diario" class="tab-panel hidden space-y-6">
+<div class="scrap-card p-5 sm:p-6">
+<div class="washi-tape washi-pink"></div>
+<h2 class="font-display text-2xl font-bold text-[#ffb3d9]">Diário Rápido &amp; Quotes</h2>
+<p class="text-sm text-[#f3e8ff] mt-1 mb-4">
+Anote frases marcantes, reações de leitura ou o que você sentiu em determinada página.
+</p>
+<form id="diary-form" class="space-y-3">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<input type="text" id="diary-book" required placeholder="Livro (ex.: A Empregada)" class="px-4 py-2.5 rounded-xl bg-[#2e2545] border-2 border-[#e9d5ff]/30 text-[#fdf4ff] placeholder-[#e9d5ff]/55 text-sm focus:outline-none focus:border-[#ffb3d9]" />
+<input type="text" id="diary-page" placeholder="Página ou capítulo (ex.: pág. 48)" class="px-4 py-2.5 rounded-xl bg-[#2e2545] border-2 border-[#e9d5ff]/30 text-[#fdf4ff] placeholder-[#e9d5ff]/55 text-sm focus:outline-none focus:border-[#ffb3d9]" />
+</div>
+<textarea id="diary-note" required rows="3" placeholder="Escreva sua quote, surto ou impressão rápida..." class="w-full px-4 py-2.5 rounded-xl bg-[#2e2545] border-2 border-[#e9d5ff]/30 text-[#fdf4ff] placeholder-[#e9d5ff]/55 text-sm focus:outline-none focus:border-[#ffb3d9]"></textarea>
+<button type="submit" class="cursor-pointer px-5 py-2.5 rounded-xl bg-[#ffb3d9] text-[#2e2545] font-bold text-sm hover:opacity-90 transition">
+Salvar no Diário
+</button>
+</form>
+</div>
+<div id="diary-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+</section>
+
+<!-- ABA 7: PESQUISA & RESENHAS -->
+<section id="tab-pesquisa" class="tab-panel hidden space-y-6">
+<div class="scrap-card-alt p-6 sm:p-8 max-w-4xl mx-auto">
+<div class="washi-tape washi-lilac"></div>
+<h2 class="font-display text-2xl font-bold text-[#e9d5ff]">Pesquisa &amp; Resenhas Externas</h2>
+<p class="text-sm text-[#f3e8ff] mt-1 mb-5">
+Digite qualquer título ou autora para gerar atalhos diretos no <strong>Skoob</strong>, <strong>Goodreads</strong> e <strong>Amazon Kindle Brasil</strong>.
+</p>
+<div class="flex flex-col sm:flex-row gap-3 mb-6">
+<input
+type="text"
+id="external-search-input"
+placeholder="Ex.: A Professora Freida McFadden"
+class="flex-1 px-4 py-3 rounded-xl bg-[#2e2545] border-2 border-[#e9d5ff]/35 text-[#fdf4ff] placeholder-[#e9d5ff]/55 text-sm focus:outline-none focus:border-[#a7f3d0]"
+/>
+<button type="button" id="btn-external-search" class="cursor-pointer px-6 py-3 rounded-xl bg-[#a7f3d0] text-[#2e2545] font-bold text-sm hover:opacity-90 transition">
+Gerar Links
+</button>
+</div>
+<div id="external-links-result" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+</div>
+</section>
+
+<!-- ABA 8: DOSSIÊ PSICOLÓGICO -->
+<section id="tab-dossie" class="tab-panel hidden space-y-6">
+<div class="scrap-card p-5 sm:p-6">
+<div class="washi-tape washi-pink"></div>
+<h2 class="font-display text-2xl font-bold text-[#ffb3d9]">Dossiê Psicológico (10 Fichas)</h2>
+<div class="mt-3 p-4 rounded-xl bg-[#2e2545] border-l-4 border-[#a7f3d0] text-sm text-[#f3e8ff] leading-relaxed">
+<strong class="text-[#a7f3d0]">Aviso importante:</strong> Na vida real, ter um transtorno mental, um transtorno de ansiedade ou uma neurodivergência <strong>não</strong> equivale a criminalidade nem transforma ninguém em vilão. A ficção de thriller costuma dramatizar e estereotipar sintomas para criar tensão.
+</div>
+</div>
+<div id="dossier-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+</section>
+
+</main>
+
+<footer class="max-w-[1400px] mx-auto px-4 sm:px-6 pb-10 pt-4 text-center text-xs text-[#e9d5ff]/75">
+<p class="font-hand text-xl text-[#ffb3d9]">Clube do Desconforto — feito para maratonar thrillers sem perder o carinho por si mesma 💜</p>
+</footer>
+
+<!-- Toast de Feedback -->
+<div id="toast" class="px-4 py-2.5 rounded-xl bg-[#a7f3d0] text-[#2e2545] font-bold text-xs shadow-lg border-2 border-[#fdf4ff]"></div>
+
+<!-- Script Único Blindado -->
+<script>
+(function () {
+'use strict';
+
+// ============================================================
+// 1. ARMAZENAMENTO SEGURO (try/catch para nunca quebrar)
+// ============================================================
+var STORAGE_KEY_BOOKS = 'cdd_books_v5';
+var STORAGE_KEY_THEORIES = 'cdd_theories_v5';
+var STORAGE_KEY_DIARY = 'cdd_diary_v5';
+var STORAGE_KEY_THEME = 'cdd_theme';
+
+function applyTheme(theme) {
+var normalized = theme === 'light' ? 'light' : 'dark';
+document.documentElement.setAttribute('data-theme', normalized);
+var btn = document.getElementById('btn-theme-toggle');
+if (btn) {
+btn.textContent = normalized === 'light' ? '☀️ Claro' : '🌙 Escuro';
+}
+try {
+window.localStorage.setItem(STORAGE_KEY_THEME, normalized);
+} catch (err) {
+// Ignora erro caso localStorage não esteja disponível
+}
+}
+
+function initTheme() {
+var savedTheme = 'dark';
+try {
+savedTheme = window.localStorage.getItem(STORAGE_KEY_THEME) || 'dark';
+} catch (err) {
+savedTheme = 'dark';
+}
+applyTheme(savedTheme);
+}
+
+function safeReadStorage(key, fallback) {
+try {
+var raw = window.localStorage.getItem(key);
+if (!raw) return fallback;
+var parsed = JSON.parse(raw);
+return parsed !== null && parsed !== undefined ? parsed : fallback;
+} catch (err) {
+return fallback;
+}
+}
+
+function safeWriteStorage(key, value) {
+try {
+window.localStorage.setItem(key, JSON.stringify(value));
+return true;
+} catch (err) {
+return false;
+}
+}
+
+function escapeHtml(str) {
+return String(str === null || str === undefined ? '' : str)
+.replace(/&/g, '&amp;')
+.replace(/</g, '&lt;')
+.replace(/>/g, '&gt;')
+.replace(/"/g, '&quot;')
+.replace(/'/g, '&#39;');
+}
+
+function showToast(msg) {
+var toast = document.getElementById('toast');
+if (!toast) return;
+toast.textContent = msg;
+toast.classList.add('show');
+clearTimeout(window.__cddToastTimer);
+window.__cddToastTimer = setTimeout(function () {
+toast.classList.remove('show');
+}, 2500);
+}
+
+// ============================================================
+// 2. DADOS: 18 LIVROS (100% AUTORAS MULHERES)
+// ============================================================
+var defaultBooks = [
+{
+id: 1,
+title: 'A Empregada',
+author: 'Freida McFadden',
+level: 'Moderado',
+adrenaline: 5,
+discomfort: 4,
+tags: ['Tensão Máxima', 'Twist de Cair o Queixo', 'Leitura Rápida'],
+pageNote: 'pág. 12',
+status: 'Quero ler',
+review: 'Ritmo viciante, capítulos curtos e aquela sensação claustrofóbica de que a casa inteira esconde algo.',
+ku: true
+},
+{
+id: 2,
+title: 'Nunca Minta',
+author: 'Freida McFadden',
+level: 'Moderado',
+adrenaline: 5,
+discomfort: 4,
+tags: ['Tensão Máxima', 'Twist de Cair o Queixo', 'Leitura Rápida'],
+pageNote: 'pág. 8',
+status: 'Quero ler',
+review: 'Fitas de sessões antigas, nevasca e uma mansão isolada — clima perfeito para desconfiar de todo mundo.',
+ku: true
+},
+{
+id: 3,
+title: 'A Professora',
+author: 'Freida McFadden',
+level: 'Moderado',
+adrenaline: 5,
+discomfort: 4,
+tags: ['Tensão Máxima', 'Twist de Cair o Queixo', 'Leitura Rápida'],
+pageNote: 'pág. 15',
+status: 'Quero ler',
+review: 'Jogos mentais no ambiente escolar, segredos cruzados e reviravoltas bem típicas da autora.',
+ku: true
+},
+{
+id: 4,
+title: 'O Casal que Mora ao Lado',
+author: 'Shari Lapena',
+level: 'Moderado',
+adrenaline: 5,
+discomfort: 3,
+tags: ['Tensão Máxima', 'Leitura Rápida'],
+pageNote: 'pág. 6',
+status: 'Lendo',
+review: 'Suspense doméstico direto ao ponto: segredos entre vizinhos e paranoia crescente a cada capítulo.',
+ku: false
+},
+{
+id: 5,
+title: 'Uma Estranha em Casa',
+author: 'Shari Lapena',
+level: 'Moderado',
+adrenaline: 4,
+discomfort: 4,
+tags: ['Tensão Máxima', 'Desconforto Puro', 'Leitura Rápida'],
+pageNote: 'pág. 10',
+status: 'Quero ler',
+review: 'Lapsos de memória após um acidente e a dúvida incômoda sobre quem realmente está mentindo.',
+ku: false
+},
+{
+id: 6,
+title: 'Garota Exemplar',
+author: 'Gillian Flynn',
+level: 'Pesado',
+adrenaline: 4,
+discomfort: 5,
+tags: ['Desconforto Puro', 'Twist de Cair o Queixo'],
+pageNote: 'pág. 20',
+status: 'Lido',
+review: 'Ácido, manipulador e inesquecível. Um clássico moderno sobre aparências e jogos psicológicos.',
+ku: false
+},
+{
+id: 7,
+title: 'Objetos Cortantes',
+author: 'Gillian Flynn',
+level: 'Pesado',
+adrenaline: 3,
+discomfort: 5,
+tags: ['Desconforto Puro'],
+pageNote: 'pág. 18',
+status: 'Quero ler',
+review: 'Atmosfera sufocante de cidade pequena e dinâmicas familiares profundamente perturbadoras.',
+ku: false
+},
+{
+id: 8,
+title: 'A Garota no Trem',
+author: 'Paula Hawkins',
+level: 'Moderado',
+adrenaline: 4,
+discomfort: 4,
+tags: ['Desconforto Puro', 'Tensão Máxima'],
+pageNote: 'pág. 14',
+status: 'Lido',
+review: 'Narradora não confiável, lapsos de memória e a angústia de não saber no que acreditar.',
+ku: false
+},
+{
+id: 9,
+title: 'Às Vezes Eu Minto',
+author: 'Alice Feeney',
+level: 'Moderado',
+adrenaline: 5,
+discomfort: 4,
+tags: ['Twist de Cair o Queixo', 'Desconforto Puro'],
+pageNote: 'pág. 9',
+status: 'Quero ler',
+review: 'Brinca o tempo todo com a percepção de realidade e deixa o leitor em dúvida até a última linha.',
+ku: false
+},
+{
+id: 10,
+title: 'Por Trás de Seus Olhos',
+author: 'Sarah Pinborough',
+level: 'Moderado',
+adrenaline: 4,
+discomfort: 5,
+tags: ['Twist de Cair o Queixo', 'Desconforto Puro'],
+pageNote: 'pág. 22',
+status: 'Quero ler',
+review: 'Obsessão, triângulo perturbador e um dos finais mais comentados do thriller contemporâneo.',
+ku: false
+},
+{
+id: 11,
+title: 'Por Trás das Portas Fechadas',
+author: 'B.A. Paris',
+level: 'Pesado',
+adrenaline: 5,
+discomfort: 5,
+tags: ['Desconforto Puro', 'Tensão Máxima'],
+pageNote: 'pág. 11',
+status: 'Quero ler',
+review: 'Claustrofobia pura: um casamento aparentemente perfeito que esconde controle emocional extremo.',
+ku: false
+},
+{
+id: 12,
+title: 'Manual de Assassinato para Boas Garotas',
+author: 'Holly Jackson',
+level: 'Leve',
+adrenaline: 4,
+discomfort: 2,
+tags: ['Leitura Rápida', 'Twist de Cair o Queixo'],
+pageNote: 'pág. 5',
+status: 'Lido',
+review: 'Perfeito para quem ama dossiês, linhas do tempo e investigação viciante com Pippa Fitz-Amobi.',
+ku: false
+},
+{
+id: 13,
+title: 'O Homem de Giz',
+author: 'C.J. Tudor',
+level: 'Moderado',
+adrenaline: 4,
+discomfort: 4,
+tags: ['Tensão Máxima', 'Desconforto Puro'],
+pageNote: 'pág. 16',
+status: 'Quero ler',
+review: 'Mistério nostálgico de infância com segredos enterrados que voltam a assombrar na vida adulta.',
+ku: false
+},
+{
+id: 14,
+title: 'A Lista de Convidados',
+author: 'Lucy Foley',
+level: 'Leve',
+adrenaline: 4,
+discomfort: 2,
+tags: ['Leitura Rápida', 'Tensão Máxima'],
+pageNote: 'pág. 7',
+status: 'Quero ler',
+review: 'Casamento em uma ilha isolada, tempestade e vários pontos de vista cheios de segredos.',
+ku: false
+},
+{
+id: 15,
+title: 'Peças Quebradas',
+author: 'Karin Slaughter',
+level: 'Pesado',
+adrenaline: 5,
+discomfort: 5,
+tags: ['Tensão Máxima', 'Desconforto Puro'],
+pageNote: 'pág. 19',
+status: 'Quero ler',
+review: 'Suspense intenso, ação visceral e segredos de família que explodem sem pedir licença.',
+ku: false
+},
+{
+id: 16,
+title: 'A Última Coisa que Ele Me Disse',
+author: 'Laura Dave',
+level: 'Leve',
+adrenaline: 3,
+discomfort: 2,
+tags: ['Leitura Rápida'],
+pageNote: 'pág. 4',
+status: 'Quero ler',
+review: 'Desaparecimento misterioso com foco emocional e ritmo leve — ótimo para intercalar entre thrillers pesados.',
+ku: false
+},
+{
+id: 17,
+title: 'O Segredo da Empregada',
+author: 'Freida McFadden',
+level: 'Moderado',
+adrenaline: 5,
+discomfort: 4,
+tags: ['Leitura Rápida', 'Twist de Cair o Queixo', 'Tensão Máxima'],
+pageNote: 'pág. 9',
+status: 'Quero ler',
+review: 'A continuação mantém a energia acelerada, as portas trancadas e as reviravoltas de tirar o fôlego.',
+ku: true
+},
+{
+id: 18,
+title: 'Verity',
+author: 'Colleen Hoover',
+level: 'Pesado',
+adrenaline: 5,
+discomfort: 5,
+tags: ['Desconforto Puro', 'Twist de Cair o Queixo', 'Tensão Máxima'],
+pageNote: 'pág. 13',
+status: 'Quero ler',
+review: 'Um manuscrito perturbador, obsessão e um final que divide opiniões até hoje.',
+ku: true
+}
+];
+
+// ============================================================
+// 3. MINI BIO DAS AUTORAS
+// ============================================================
+var authorsData = [
+{
+name: 'Freida McFadden',
+origin: 'Estados Unidos',
+role: 'Médica especialista em lesões cerebrais',
+style: 'Capítulos curtíssimos, leitura veloz, humor ácido sutil e reviravoltas domésticas de tirar o fôlego.',
+highlight: 'A Empregada'
+},
+{
+name: 'Shari Lapena',
+origin: 'Canadá',
+role: 'Ex-advogada e professora de inglês',
+style: 'Suspense doméstico direto ao ponto, focado em casais, vizinhos e segredos atrás de fachadas perfeitas.',
+highlight: 'O Casal que Mora ao Lado'
+},
+{
+name: 'Gillian Flynn',
+origin: 'Estados Unidos',
+role: 'Ex-crítica de televisão e jornalista',
+style: 'Protagonistas femininas complexas, ácidas e moralmente ambíguas, com crítica social afiada.',
+highlight: 'Garota Exemplar'
+},
+{
+name: 'Paula Hawkins',
+origin: 'Reino Unido / Zimbábue',
+role: 'Ex-jornalista financeira',
+style: 'Atmosfera melancólica, paranoia cotidiana e narradoras com falhas de memória.',
+highlight: 'A Garota no Trem'
+},
+{
+name: 'Alice Feeney',
+origin: 'Reino Unido',
+role: 'Ex-produtora e jornalista da BBC',
+style: 'Narradores pouco confiáveis, segredos de família e finais que obrigam a reler a história.',
+highlight: 'Às Vezes Eu Minto'
+},
+{
+name: 'Sarah Pinborough',
+origin: 'Reino Unido',
+role: 'Autora e roteirista',
+style: 'Tensão crescente, relações obsessivas e viradas ousadas que fogem do óbvio.',
+highlight: 'Por Trás de Seus Olhos'
+},
+{
+name: 'B.A. Paris',
+origin: 'Reino Unido / França',
+role: 'Escritora (viveu em vários países)',
+style: 'Thrillers claustrofóbicos sobre controle emocional, isolamento e aparências conjugais.',
+highlight: 'Por Trás das Portas Fechadas'
+},
+{
+name: 'Holly Jackson',
+origin: 'Reino Unido',
+role: 'Formada em Literatura Inglesa',
+style: 'Mistério investigativo moderno com clima de dossiê, pistas visuais e ritmo empolgante.',
+highlight: 'Manual de Assassinato para Boas Garotas'
+},
+{
+name: 'C.J. Tudor',
+origin: 'Reino Unido',
+role: 'Ex-redatora e apresentadora de TV',
+style: 'Atmosfera sombria de cidade pequena, memórias de infância e ganchos cheios de suspense.',
+highlight: 'O Homem de Giz'
+},
+{
+name: 'Lucy Foley',
+origin: 'Reino Unido',
+role: 'Ex-editora literária',
+style: 'Whodunits contemporâneos em locais isolados, alternando o ponto de vista de vários suspeitos.',
+highlight: 'A Lista de Convidados'
+},
+{
+name: 'Karin Slaughter',
+origin: 'Estados Unidos',
+role: 'Autora best-seller de thriller criminal',
+style: 'Narrativa visceral, investigações densas e personagens marcados por traumas intensos.',
+highlight: 'Peças Quebradas'
+},
+{
+name: 'Laura Dave',
+origin: 'Estados Unidos',
+role: 'Escritora e roteirista',
+style: 'Mistério emocional elegante, focado em confiança, família e segredos do passado.',
+highlight: 'A Última Coisa que Ele Me Disse'
+},
+{
+name: 'Colleen Hoover',
+origin: 'Estados Unidos',
+role: 'Autora de romances e suspense psicológico',
+style: 'Escrita extremamente envolvente e emocional, famosa por tramas intensas e polarizadoras.',
+highlight: 'Verity'
+}
+];
+
+// ============================================================
+// 4. DOSSIÊ PSICOLÓGICO (10 FICHAS)
+// ============================================================
+var dossierData = [
+{
+title: 'Transtorno Afetivo Bipolar (TAB)',
+tag: 'Oscilação de humor e energia',
+realLife: 'Envolve oscilações marcantes entre episódios depressivos e episódios de mania ou hipomania (euforia intensa, impulsividade, redução da necessidade de sono e pensamento acelerado).',
+inFiction: 'Costuma ser usado para criar narradores com mudanças bruscas de ritmo ou decisões impulsivas — na vida real, diz muito mais respeito a sofrimento e instabilidade emocional do que a criminalidade.',
+example: 'Dinâmicas de oscilação e impulsividade em thrillers psicológicos como Garota Exemplar (Gillian Flynn).'
+},
+{
+title: 'Transtorno Dissociativo de Identidade (TDI)',
+tag: 'Dissociação e memória',
+realLife: 'Associado principalmente a traumas graves na infância, funciona como mecanismo de defesa e envolve a presença de duas ou mais identidades ou estados de personalidade distintos, além de lapsos de memória.',
+inFiction: 'Um dos recursos mais famosos (e estereotipados) para plot twists de "segundo eu" ou amnésia. Na prática clínica, não significa ter uma "personalidade assassina" escondida.',
+example: 'Leituras e hipóteses narrativas sem spoiler: Anne, de O Casal que Mora ao Lado (Shari Lapena), e Lucy, de No Rastro da Mentira (como impressão pessoal de leitura do clube).'
+},
+{
+title: 'Transtorno da Personalidade Antissocial (TPAS) / Traços Psicopáticos',
+tag: 'Traços antissociais',
+realLife: 'Caracterizado por dificuldade em seguir normas sociais, impulsividade e baixa empatia ou ausência de remorso.',
+inFiction: 'Frequentemente usado em vilões frios e calculistas, embora na realidade nem todo caso envolva violência física.',
+example: 'Manipulação fria e jogos mentais em A Empregada, Nunca Minta (Freida McFadden) e Garota Exemplar (Gillian Flynn).'
+},
+{
+title: 'TEPT e Dissociação',
+tag: 'Trauma e percepção',
+realLife: 'Inclui flashbacks, hipervigilância e sensação de desconexão da realidade ou de si mesmo após eventos traumáticos.',
+inFiction: 'Recurso clássico em narradoras que duvidam da própria memória e percepção dos fatos.',
+example: 'Lapsos de memória e paranoia em A Garota no Trem (Paula Hawkins) e Às Vezes Eu Minto (Alice Feeney).'
+},
+{
+title: 'Transtorno de Personalidade Borderline (TPB)',
+tag: 'Intensidade emocional',
+realLife: 'Marcado por medo intenso de abandono, instabilidade nos vínculos e emoções muito intensas.',
+inFiction: 'Costuma aparecer exagerado em tramas de obsessão, mas no cotidiano diz muito mais sobre dor emocional e dificuldade de regulação do que risco para terceiros.',
+example: 'Vínculos intensos e obsessivos levados ao extremo em Por Trás de Seus Olhos (Sarah Pinborough).'
+},
+{
+title: 'Transtorno Delirante / Episódios Psicóticos',
+tag: 'Crenças e realidade',
+realLife: 'Crenças rígidas sem base na realidade ou percepções alteradas, podendo gerar sofrimento e confusão.',
+inFiction: 'Usado para manter o leitor em dúvida sobre o que é real e quem está falando a verdade.',
+example: 'Narrativa que faz duvidar da realidade em Às Vezes Eu Minto (Alice Feeney) e A Garota no Trem (Paula Hawkins).'
+},
+{
+title: 'Transtorno Factício Imposto a Outro (Munchausen por procuração)',
+tag: 'Controle e cuidado',
+realLife: 'Quando alguém simula ou provoca sintomas em outra pessoa para obter atenção ou sensação de controle.',
+inFiction: 'Muito comum em thrillers familiares e histórias envolvendo cuidadores.',
+example: 'Objetos Cortantes (Gillian Flynn) — um dos retratos mais marcantes desse recurso na ficção.'
+},
+{
+title: 'Síndrome de Estocolmo',
+tag: 'Vínculo em cativeiro',
+realLife: 'Não é um transtorno oficial nos manuais diagnósticos, mas um fenômeno psicológico de vínculo afetivo paradoxal criado em situações de abuso ou cativeiro prolongado como estratégia de sobrevivência.',
+inFiction: 'Aparece em tramas de sequestro e relações manipulativas para gerar desconforto psicológico.',
+example: 'Clima de controle e prisão emocional em Por Trás das Portas Fechadas (B.A. Paris) e A Empregada (Freida McFadden).'
+},
+{
+title: 'Transtorno de Ansiedade Generalizada (TAG)',
+tag: 'Alerta contínuo e preocupação',
+realLife: 'Caracterizado por preocupação excessiva e difícil de controlar em múltiplas áreas do cotidiano, acompanhada de tensão física, irritabilidade e cansaço.',
+inFiction: 'Costuma aparecer em narradoras paranoicas ou em clima de iminência de desastre; na vida real, não torna ninguém criminoso.',
+example: 'Clima de vigilância constante e antecipação de falhas em thrillers domésticos e de vizinhança.'
+},
+{
+title: 'Transtorno de Déficit de Atenção com Hiperatividade (TDAH)',
+tag: 'Impulsividade, atenção e hiperfoco',
+realLife: 'Transtorno do neurodesenvolvimento ligado à regulação de atenção, impulsividade e energia. Impulsos e hiperfoco podem gerar riscos indiretos práticos (como distrações ou decisões precipitadas), mas nunca definem maldade nem criminalidade.',
+inFiction: 'Muito usado como atalho narrativo para fixação obsessiva em um detalhe, lapsos de memória ou escolhas arriscadas no calor do momento.',
+example: 'O hiperfoco investigativo intenso da Pippa em Manual de Assassinato para Boas Garotas (Holly Jackson).'
+}
+];
+
+// ============================================================
+// 5. ESTADO DA APLICAÇÃO
+// ============================================================
+var books = safeReadStorage(STORAGE_KEY_BOOKS, null);
+if (!Array.isArray(books) || books.length < 18) {
+books = defaultBooks.slice();
+safeWriteStorage(STORAGE_KEY_BOOKS, books);
+}
+
+var theories = safeReadStorage(STORAGE_KEY_THEORIES, [
+{
+id: 1,
+book: 'O Casal que Mora ao Lado',
+text: 'Desconfio que o jantar foi só uma distração e que o segredo começou muito antes daquela noite.'
+}
+]);
+
+var diaryEntries = safeReadStorage(STORAGE_KEY_DIARY, [
+{
+id: 1,
+book: 'Manual de Assassinato para Boas Garotas',
+page: 'início',
+note: 'Amei a energia de dossiê investigativo da Pippa — super leve e viciante!'
+}
+]);
+
+var currentLevelFilter = 'Todos';
+var currentTagFilter = 'Todas';
+var currentSearch = '';
+var kuOnly = false;
+
+// Estado e perfil dos 18 livros para o Teste de Leitura
+var quizAnswers = {
+level: null,
+setting: null,
+pace: null,
+ending: null
+};
+
+var quizBookProfiles = {
+1: { setting: 'domestico', pace: 'rapido', ending: 'twist', reason: 'Perfeito para devorar rápido, com clima claustrofóbico dentro de uma casa cheia de segredos e uma virada eletrizante.' },
+2: { setting: 'isolado', pace: 'rapido', ending: 'twist', reason: 'Une mansão isolada na nevasca, fitas misteriosas e capítulos curtíssimos com plot twist de tirar o fôlego.' },
+3: { setting: 'investigacao', pace: 'rapido', ending: 'twist', reason: 'Se você quer ambiente escolar cheio de segredos cruzados e leitura ultra veloz, este é o seu match!' },
+4: { setting: 'domestico', pace: 'rapido', ending: 'misterio', reason: 'Suspense doméstico afiado entre vizinhos, com paranoia crescente e ótimo fôlego.' },
+5: { setting: 'domestico', pace: 'equilibrado', ending: 'psicologico', reason: 'Brinca com lapsos de memória e a dúvida incômoda sobre quem realmente está mentindo na vizinhança.' },
+6: { setting: 'urbano', pace: 'equilibrado', ending: 'psicologico', reason: 'Um clássico moderno de manipulação emocional ácida e jogos mentais inesquecíveis.' },
+7: { setting: 'isolado', pace: 'lento', ending: 'psicologico', reason: 'Atmosfera sufocante de cidade pequena e dinâmicas familiares densas e perturbadoras.' },
+8: { setting: 'urbano', pace: 'equilibrado', ending: 'psicologico', reason: 'Narradora não confiável, memória fragmentada e paranoia urbana que te prende até o fim.' },
+9: { setting: 'urbano', pace: 'equilibrado', ending: 'twist', reason: 'Joga com a percepção de realidade o tempo inteiro e entrega uma virada daquelas de reler.' },
+10: { setting: 'urbano', pace: 'equilibrado', ending: 'twist', reason: 'Obsessão psicológica e um dos finais mais chocantes e comentados do gênero.' },
+11: { setting: 'domestico', pace: 'equilibrado', ending: 'psicologico', reason: 'Tensão claustrofóbica em um casamento aparentemente perfeito que esconde controle extremo.' },
+12: { setting: 'investigacao', pace: 'rapido', ending: 'misterio', reason: 'Clima delicioso de dossiê investigativo escolar, ritmo ágil e zero peso desnecessário.' },
+13: { setting: 'isolado', pace: 'lento', ending: 'misterio', reason: 'Segredos nostálgicos de infância em cidade pequena com atmosfera sombria na medida certa.' },
+14: { setting: 'isolado', pace: 'equilibrado', ending: 'misterio', reason: 'Casamento em ilha isolada durante uma tempestade — mistério envolvente com vários suspeitos.' },
+15: { setting: 'urbano', pace: 'equilibrado', ending: 'psicologico', reason: 'Ação visceral, tensão alta e segredos de família que explodem sem pedir licença.' },
+16: { setting: 'domestico', pace: 'rapido', ending: 'misterio', reason: 'Leve, emocional e misterioso — ideal para relaxar entre thrillers mais pesados.' },
+17: { setting: 'domestico', pace: 'rapido', ending: 'twist', reason: 'Mantém a energia acelerada e as reviravoltas viciantes que fazem você virar a página sem parar.' },
+18: { setting: 'isolado', pace: 'lento', ending: 'twist', reason: 'Um manuscrito perturbador, obsessão intensa e um final polarizador que dá o que falar.' }
+};
+
+function calculateQuizMatches() {
+var scored = books.map(function (b) {
+var prof = quizBookProfiles[b.id] || { setting: 'domestico', pace: 'equilibrado', ending: 'misterio', reason: b.review };
+var score = 0;
+
+if (b.level === quizAnswers.level) score += 4;
+else if (
+(b.level === 'Moderado' && (quizAnswers.level === 'Leve' || quizAnswers.level === 'Pesado'))
+) {
+score += 1;
+}
+
+if (prof.setting === quizAnswers.setting) score += 3;
+if (prof.pace === quizAnswers.pace) score += 2;
+if (prof.ending === quizAnswers.ending) score += 3;
+
+return {
+book: b,
+score: score,
+reason: prof.reason
+};
+});
+
+scored.sort(function (a, b) {
+return b.score - a.score || b.book.adrenaline - a.book.adrenaline;
+});
+
+return scored.slice(0, 3);
+}
+
+function renderQuizResults() {
+var resultContainer = document.getElementById('quiz-result');
+var questionsContainer = document.getElementById('quiz-questions');
+if (!resultContainer || !questionsContainer) return;
+
+var topMatches = calculateQuizMatches();
+var best = topMatches[0];
+var others = topMatches.slice(1, 3);
+
+var othersHtml = others.map(function (item) {
+return (
+'<div class="scrap-card p-4 flex flex-col justify-between gap-2">' +
+'<div>' +
+'<div class="flex items-center justify-between gap-2 mb-1.5">' +
+'<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ' + getLevelBadgeClass(item.book.level) + '">' + escapeHtml(item.book.level) + '</span>' +
+(item.book.ku ? '<span class="text-[11px] font-bold text-[#a7f3d0]">KU</span>' : '') +
+'</div>' +
+'<h4 class="font-display text-lg font-bold text-[#fdf4ff]">' + escapeHtml(item.book.title) + '</h4>' +
+'<p class="font-hand text-xl text-[#ffb3d9]">' + escapeHtml(item.book.author) + '</p>' +
+'<p class="text-xs text-[#f3e8ff] mt-1.5 leading-relaxed">' + escapeHtml(item.reason) + '</p>' +
+'</div>' +
+'<button type="button" data-author-jump="' + escapeHtml(item.book.author) + '" class="cursor-pointer mt-2 text-left text-xs font-bold text-[#e9d5ff] hover:text-[#ffb3d9] hover:underline">Ver Mini Bio da Autora →</button>' +
+'</div>'
+);
+}).join('');
+
+resultContainer.innerHTML =
+'<div class="p-6 rounded-2xl bg-[#2e2545] border-2 border-[#ffb3d9] shadow-[0_8px_0_rgba(25,18,42,0.7)]">' +
+'<div class="flex flex-wrap items-center justify-between gap-2 mb-3">' +
+'<span class="px-3 py-1 rounded-full bg-[#ffb3d9] text-[#2e2545] text-xs font-extrabold uppercase tracking-wider">✨ Seu Match Ideal</span>' +
+'<span class="px-3 py-1 rounded-full text-xs font-bold ' + getLevelBadgeClass(best.book.level) + '">Nível ' + escapeHtml(best.book.level) + '</span>' +
+'</div>' +
+'<h3 class="font-display text-2xl sm:text-3xl font-bold text-[#fdf4ff]">' + escapeHtml(best.book.title) + '</h3>' +
+'<p class="font-hand text-3xl text-[#ffb3d9] mb-3">' + escapeHtml(best.book.author) + '</p>' +
+'<p class="text-sm sm:text-base text-[#f3e8ff] leading-relaxed mb-4">' + escapeHtml(best.reason) + '</p>' +
+'<div class="flex flex-wrap gap-2.5">' +
+'<button type="button" data-author-jump="' + escapeHtml(best.book.author) + '" class="cursor-pointer px-4 py-2 rounded-xl bg-[#e9d5ff] text-[#2e2545] font-bold text-xs sm:text-sm hover:opacity-90 transition">Ver Mini Bio da Autora</button>' +
+'<button type="button" id="btn-quiz-retry" class="cursor-pointer px-4 py-2 rounded-xl bg-[#3d325c] border-2 border-[#e9d5ff]/40 text-[#fdf4ff] font-bold text-xs sm:text-sm hover:bg-[#473a6b] transition">Refazer teste</button>' +
+'</div>' +
+'</div>' +
+'<div>' +
+'<h4 class="font-display text-lg font-bold text-[#fde68a] mb-3">Outras ótimas opções para hoje</h4>' +
+'<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">' + othersHtml + '</div>' +
+'</div>';
+
+questionsContainer.classList.add('hidden');
+resultContainer.classList.remove('hidden');
+}
+
+// ============================================================
+// 6. HELPERS VISUAIS
+// ============================================================
+function getLevelBadgeClass(level) {
+if (level === 'Leve') return 'bg-[#a7f3d0] text-[#2e2545]';
+if (level === 'Moderado') return 'bg-[#fde68a] text-[#2e2545]';
+return 'bg-[#ffb3d9] text-[#2e2545]';
+}
+
+function renderMeter(value, colorHex) {
+var html = '<div class="flex items-center gap-1">';
+for (var i = 1; i <= 5; i++) {
+var bg = i <= value ? colorHex : 'rgba(233, 213, 255, 0.16)';
+html += '<span style="background:' + bg + '" class="inline-block w-5 h-2 rounded-full"></span>';
+}
+html += '</div>';
+return html;
+}
+
+function slugify(text) {
+return String(text || '')
+.toLowerCase()
+.normalize('NFD')
+.replace(/[\u0300-\u036f]/g, '')
+.replace(/[^a-z0-9]+/g, '-');
+}
+
+// ============================================================
+// 7. TROCA DE ABAS BLINDADA (função global)
+// ============================================================
+window.switchTab = function (tabId) {
+var panels = document.querySelectorAll('.tab-panel');
+for (var i = 0; i < panels.length; i++) {
+if (panels[i].id === 'tab-' + tabId) {
+panels[i].classList.remove('hidden');
+} else {
+panels[i].classList.add('hidden');
+}
+}
+
+var buttons = document.querySelectorAll('.tab-btn');
+for (var j = 0; j < buttons.length; j++) {
+if (buttons[j].getAttribute('data-tab') === tabId) {
+buttons[j].classList.add('tab-btn-active');
+} else {
+buttons[j].classList.remove('tab-btn-active');
+}
+}
+
+window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+// ============================================================
+// 8. RENDERIZAÇÕES
+// ============================================================
+function renderMural() {
+var grid = document.getElementById('mural-grid');
+var countEl = document.getElementById('header-book-count');
+if (countEl) countEl.textContent = String(books.length);
+if (!grid) return;
+
+var filtered = books.filter(function (b) {
+var matchLevel = currentLevelFilter === 'Todos' || b.level === currentLevelFilter;
+var matchTag = currentTagFilter === 'Todas' || (Array.isArray(b.tags) && b.tags.indexOf(currentTagFilter) !== -1);
+var q = currentSearch.toLowerCase();
+var matchSearch = !q ||
+b.title.toLowerCase().indexOf(q) !== -1 ||
+b.author.toLowerCase().indexOf(q) !== -1 ||
+(b.review && b.review.toLowerCase().indexOf(q) !== -1);
+return matchLevel && matchTag && matchSearch;
+});
+
+if (filtered.length === 0) {
+grid.innerHTML =
+'<div class="md:col-span-2 xl:col-span-3 scrap-card p-8 text-center text-[#f3e8ff]">' +
+'Nenhum livro encontrado com esses filtros. Tente limpar a busca ou escolher outro nível.' +
+'</div>';
+return;
+}
+
+var tapes = ['washi-pink', 'washi-lilac', 'washi-mint', 'washi-vanilla'];
+grid.innerHTML = filtered.map(function (b, idx) {
+var tapeClass = tapes[idx % tapes.length];
+var tagsHtml = (b.tags || []).map(function (t) {
+return '<span class="px-2 py-0.5 rounded-full bg-[#2e2545] border border-[#e9d5ff]/30 text-[11px] text-[#e9d5ff]">' + escapeHtml(t) + '</span>';
+}).join('');
+
+return (
+'<article class="scrap-card p-5 flex flex-col justify-between gap-4">' +
+'<div class="washi-tape ' + tapeClass + '"></div>' +
+'<div>' +
+'<div class="flex items-center justify-between gap-2 mb-3 pt-1">' +
+'<span class="px-2.5 py-0.5 rounded-full text-xs font-bold ' + getLevelBadgeClass(b.level) + '">' + escapeHtml(b.level) + '</span>' +
+'<div class="flex items-center gap-1.5">' +
+(b.ku ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#2e2545] text-[#a7f3d0] border border-[#a7f3d0]/40">KU</span>' : '') +
+'<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#2e2545] text-[#fde68a] border border-[#fde68a]/30">' + escapeHtml(b.pageNote || 'pág. 1') + '</span>' +
+'</div>' +
+'</div>' +
+
+'<h3 class="font-display text-xl font-bold text-[#fdf4ff] leading-snug">' + escapeHtml(b.title) + '</h3>' +
+'<button type="button" data-author-jump="' + escapeHtml(b.author) + '" class="cursor-pointer font-hand text-2xl text-[#ffb3d9] hover:underline mt-0.5 mb-3 text-left">' +
+escapeHtml(b.author) +
+'</button>' +
+
+'<div class="space-y-2 text-xs text-[#f3e8ff] bg-[#2e2545]/80 p-3 rounded-xl border border-[#e9d5ff]/20 mb-3">' +
+'<div class="flex items-center justify-between gap-2"><span>Adrenalina</span>' + renderMeter(b.adrenaline, '#ffb3d9') + '</div>' +
+'<div class="flex items-center justify-between gap-2"><span>Desconforto</span>' + renderMeter(b.discomfort, '#e9d5ff') + '</div>' +
+'</div>' +
+
+'<p class="text-sm text-[#f3e8ff] leading-relaxed mb-3">' + escapeHtml(b.review) + '</p>' +
+'<div class="flex flex-wrap gap-1.5">' + tagsHtml + '</div>' +
+'</div>' +
+
+'<div class="pt-3 border-t border-[#e9d5ff]/20 flex items-center justify-between gap-2">' +
+'<span class="text-xs text-[#e9d5ff]/80 font-semibold">Status:</span>' +
+'<button type="button" data-cycle-status="' + b.id + '" class="cursor-pointer px-3 py-1 rounded-full text-xs font-bold bg-[#473a6b] border border-[#e9d5ff]/40 text-[#fdf4ff] hover:bg-[#e9d5ff] hover:text-[#2e2545] transition">' +
+escapeHtml(b.status) + ' ↻' +
+'</button>' +
+'</div>' +
+'</article>'
+);
+}).join('');
+}
+
+function renderAuthors() {
+var grid = document.getElementById('authors-grid');
+if (!grid) return;
+grid.innerHTML = authorsData.map(function (a, idx) {
+var id = 'author-card-' + slugify(a.name);
+var tape = idx % 2 === 0 ? 'washi-lilac' : 'washi-pink';
+return (
+'<article id="' + id + '" class="scrap-card-alt p-5 transition-all">' +
+'<div class="washi-tape ' + tape + '"></div>' +
+'<div class="flex items-start justify-between gap-2 mb-2 pt-1">' +
+'<h3 class="font-display text-xl font-bold text-[#fdf4ff]">' + escapeHtml(a.name) + '</h3>' +
+'<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#2e2545] text-[#e9d5ff] border border-[#e9d5ff]/30">' + escapeHtml(a.origin) + '</span>' +
+'</div>' +
+'<p class="text-xs font-bold text-[#a7f3d0] mb-2">' + escapeHtml(a.role) + '</p>' +
+'<p class="text-sm text-[#f3e8ff] leading-relaxed mb-3">' + escapeHtml(a.style) + '</p>' +
+'<div class="px-3 py-2 rounded-xl bg-[#2e2545] border border-[#fde68a]/30 text-xs text-[#fde68a]">' +
+'<strong>Destaque no clube:</strong> ' + escapeHtml(a.highlight) +
+'</div>' +
+'</article>'
+);
+}).join('');
+}
+
+function renderKindle() {
+var grid = document.getElementById('kindle-grid');
+if (!grid) return;
+var list = kuOnly ? books.filter(function (b) { return b.ku; }) : books;
+
+if (list.length === 0) {
+grid.innerHTML = '<div class="md:col-span-2 xl:col-span-3 scrap-card p-6 text-center text-[#f3e8ff]">Nenhum livro no filtro atual.</div>';
+return;
+}
+
+grid.innerHTML = list.map(function (b) {
+return (
+'<article class="scrap-card p-4 flex flex-col justify-between gap-3">' +
+'<div>' +
+'<div class="flex items-center justify-between gap-2 mb-2">' +
+'<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ' + (b.ku ? 'bg-[#a7f3d0] text-[#2e2545]' : 'bg-[#2e2545] text-[#e9d5ff] border border-[#e9d5ff]/30') + '">' +
+(b.ku ? 'Kindle Unlimited' : 'Venda Avulsa / Físico') +
+'</span>' +
+'<span class="px-2 py-0.5 rounded-full text-[11px] font-bold ' + getLevelBadgeClass(b.level) + '">' + escapeHtml(b.level) + '</span>' +
+'</div>' +
+'<h3 class="font-display text-lg font-bold text-[#fdf4ff]">' + escapeHtml(b.title) + '</h3>' +
+'<p class="text-xs text-[#ffb3d9] font-semibold">' + escapeHtml(b.author) + '</p>' +
+'</div>' +
+'<div class="flex items-center justify-between gap-2 pt-2 border-t border-[#e9d5ff]/20">' +
+'<button type="button" data-cycle-status="' + b.id + '" class="cursor-pointer px-3 py-1 rounded-full text-xs font-bold bg-[#2e2545] border border-[#e9d5ff]/40 text-[#fdf4ff] hover:bg-[#a7f3d0] hover:text-[#2e2545] transition">' +
+escapeHtml(b.status) + ' ↻' +
+'</button>' +
+'<a target="_blank" rel="noopener noreferrer" href="https://www.amazon.com.br/s?k=' + encodeURIComponent(b.title + ' ' + b.author + ' kindle') + '" class="text-xs font-bold text-[#fde68a] hover:underline">Ver na Amazon ↗</a>' +
+'</div>' +
+'</article>'
+);
+}).join('');
+}
+
+function renderTheories() {
+var grid = document.getElementById('theories-grid');
+if (!grid) return;
+if (theories.length === 0) {
+grid.innerHTML = '<div class="md:col-span-2 xl:col-span-3 scrap-card p-6 text-center text-[#f3e8ff]">Nenhuma teoria ainda. Prenda seu primeiro post-it acima!</div>';
+return;
+}
+grid.innerHTML = theories.map(function (t) {
+return (
+'<article class="scrap-card p-5 bg-[#4a3c6e]">' +
+'<div class="washi-tape washi-vanilla"></div>' +
+'<div class="flex items-start justify-between gap-2 mb-2 pt-1">' +
+'<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#fde68a] text-[#2e2545]">' + escapeHtml(t.book) + '</span>' +
+'<button type="button" data-delete-theory="' + t.id + '" class="cursor-pointer text-xs text-[#ffb3d9] hover:underline font-bold">Excluir</button>' +
+'</div>' +
+'<p class="text-sm text-[#fdf4ff] leading-relaxed">' + escapeHtml(t.text) + '</p>' +
+'</article>'
+);
+}).join('');
+}
+
+function renderDiary() {
+var list = document.getElementById('diary-list');
+if (!list) return;
+if (diaryEntries.length === 0) {
+list.innerHTML = '<div class="md:col-span-2 scrap-card p-6 text-center text-[#f3e8ff]">Seu diário está vazio. Registre sua primeira impressão acima!</div>';
+return;
+}
+list.innerHTML = diaryEntries.map(function (d) {
+return (
+'<article class="scrap-card-alt p-5">' +
+'<div class="flex items-center justify-between gap-2 mb-2">' +
+'<div class="flex items-center gap-2">' +
+'<span class="font-display font-bold text-[#ffb3d9]">' + escapeHtml(d.book) + '</span>' +
+(d.page ? '<span class="px-2 py-0.5 rounded-full text-[11px] bg-[#2e2545] text-[#fde68a]">' + escapeHtml(d.page) + '</span>' : '') +
+'</div>' +
+'<button type="button" data-delete-diary="' + d.id + '" class="cursor-pointer text-xs text-[#e9d5ff] hover:text-[#ffb3d9] font-bold">Excluir</button>' +
+'</div>' +
+'<p class="font-hand text-2xl text-[#fdf4ff] leading-snug">“' + escapeHtml(d.note) + '”</p>' +
+'</article>'
+);
+}).join('');
+}
+
+function renderDossier() {
+var grid = document.getElementById('dossier-grid');
+if (!grid) return;
+grid.innerHTML = dossierData.map(function (item, idx) {
+var tape = idx % 2 === 0 ? 'washi-mint' : 'washi-lilac';
+return (
+'<article class="scrap-card p-5 space-y-3">' +
+'<div class="washi-tape ' + tape + '"></div>' +
+'<div class="pt-1">' +
+'<span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#e9d5ff] text-[#2e2545] mb-1.5">' + escapeHtml(item.tag) + '</span>' +
+'<h3 class="font-display text-xl font-bold text-[#fdf4ff]">' + escapeHtml(item.title) + '</h3>' +
+'</div>' +
+'<p class="text-sm text-[#f3e8ff] leading-relaxed"><strong class="text-[#a7f3d0]">O que é na vida real:</strong> ' + escapeHtml(item.realLife) + '</p>' +
+'<p class="text-sm text-[#f3e8ff] leading-relaxed"><strong class="text-[#ffb3d9]">Na ficção:</strong> ' + escapeHtml(item.inFiction) + '</p>' +
+'<div class="p-3 rounded-xl bg-[#2e2545] border border-[#fde68a]/35 text-xs sm:text-sm text-[#fde68a]">' +
+'<strong>Exemplos na ficção:</strong> ' + escapeHtml(item.example) +
+'</div>' +
+'</article>'
+);
+}).join('');
+}
+
+// ============================================================
+// 9. DELEGAÇÃO GLOBAL DE CLIQUES (Blindagem Total)
+// ============================================================
+document.addEventListener('click', function (e) {
+// 0) Alternar Modo Claro / Modo Escuro
+var themeBtn = e.target.closest('#btn-theme-toggle');
+if (themeBtn) {
+e.preventDefault();
+var currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+var nextTheme = currentTheme === 'light' ? 'dark' : 'light';
+applyTheme(nextTheme);
+showToast(nextTheme === 'light' ? 'Modo Claro ativado ☀️' : 'Modo Escuro ativado 🌙');
+return;
+}
+
+// 1) Clique nas abas
+var tabTrigger = e.target.closest('[data-tab]');
+if (tabTrigger) {
+e.preventDefault();
+var targetTab = tabTrigger.getAttribute('data-tab');
+window.switchTab(targetTab);
+return;
+}
+
+// 2) Clique no nome da autora no Mural -> abre aba autoras e rola até ela
+var authorJump = e.target.closest('[data-author-jump]');
+if (authorJump) {
+e.preventDefault();
+var authorName = authorJump.getAttribute('data-author-jump');
+window.switchTab('autoras');
+setTimeout(function () {
+var card = document.getElementById('author-card-' + slugify(authorName));
+if (card) {
+card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+card.style.boxShadow = '0 0 0 4px #ffb3d9, 0 12px 24px rgba(17,12,30,0.5)';
+setTimeout(function () {
+card.style.boxShadow = '';
+}, 1800);
+}
+}, 120);
+return;
+}
+
+// 3) Filtro por Nível
+var levelBtn = e.target.closest('[data-level-filter]');
+if (levelBtn) {
+currentLevelFilter = levelBtn.getAttribute('data-level-filter');
+var lBtns = document.querySelectorAll('.level-filter-btn');
+for (var i = 0; i < lBtns.length; i++) lBtns[i].classList.remove('filter-btn-active');
+levelBtn.classList.add('filter-btn-active');
+renderMural();
+return;
+}
+
+// 4) Filtro por Tag / Vibe
+var tagBtn = e.target.closest('[data-tag-filter]');
+if (tagBtn) {
+currentTagFilter = tagBtn.getAttribute('data-tag-filter');
+var tBtns = document.querySelectorAll('.tag-filter-btn');
+for (var j = 0; j < tBtns.length; j++) tBtns[j].classList.remove('filter-btn-active');
+tagBtn.classList.add('filter-btn-active');
+renderMural();
+return;
+}
+
+// 5) Alternar status de leitura do livro
+var statusBtn = e.target.closest('[data-cycle-status]');
+if (statusBtn) {
+var bookId = Number(statusBtn.getAttribute('data-cycle-status'));
+var cycle = ['Quero ler', 'Lendo', 'Lido'];
+for (var k = 0; k < books.length; k++) {
+if (books[k].id === bookId) {
+var nextIdx = (cycle.indexOf(books[k].status) + 1) % cycle.length;
+books[k].status = cycle[nextIdx];
+safeWriteStorage(STORAGE_KEY_BOOKS, books);
+renderMural();
+renderKindle();
+showToast('Status atualizado para "' + books[k].status + '"');
+break;
+}
+}
+return;
+}
+
+// 6) Excluir teoria
+var delTheory = e.target.closest('[data-delete-theory]');
+if (delTheory) {
+var tId = Number(delTheory.getAttribute('data-delete-theory'));
+theories = theories.filter(function (item) { return item.id !== tId; });
+safeWriteStorage(STORAGE_KEY_THEORIES, theories);
+renderTheories();
+showToast('Teoria removida.');
+return;
+}
+
+// 7) Excluir nota do diário
+var delDiary = e.target.closest('[data-delete-diary]');
+if (delDiary) {
+var dId = Number(delDiary.getAttribute('data-delete-diary'));
+diaryEntries = diaryEntries.filter(function (item) { return item.id !== dId; });
+safeWriteStorage(STORAGE_KEY_DIARY, diaryEntries);
+renderDiary();
+showToast('Nota removida do diário.');
+return;
+}
+
+// 8) Opções do Teste de Leitura
+var quizOpt = e.target.closest('[data-quiz-q]');
+if (quizOpt) {
+var qKey = quizOpt.getAttribute('data-quiz-q');
+var qVal = quizOpt.getAttribute('data-quiz-val');
+quizAnswers[qKey] = qVal;
+
+var siblings = document.querySelectorAll('[data-quiz-q="' + qKey + '"]');
+for (var s = 0; s < siblings.length; s++) {
+siblings[s].classList.remove('border-[#ffb3d9]', 'bg-[#473a6b]', 'ring-2', 'ring-[#ffb3d9]/50');
+siblings[s].classList.add('border-[#e9d5ff]/30', 'bg-[#3d325c]');
+}
+quizOpt.classList.remove('border-[#e9d5ff]/30', 'bg-[#3d325c]');
+quizOpt.classList.add('border-[#ffb3d9]', 'bg-[#473a6b]', 'ring-2', 'ring-[#ffb3d9]/50');
+return;
+}
+
+// 9) Enviar Teste de Leitura
+var quizSubmit = e.target.closest('#btn-quiz-submit');
+if (quizSubmit) {
+if (!quizAnswers.level || !quizAnswers.setting || !quizAnswers.pace || !quizAnswers.ending) {
+showToast('Responda as 4 perguntas para ver seu match!');
+return;
+}
+renderQuizResults();
+return;
+}
+
+// 10) Refazer Teste de Leitura
+var quizRetry = e.target.closest('#btn-quiz-retry');
+if (quizRetry) {
+quizAnswers = { level: null, setting: null, pace: null, ending: null };
+var allOpts = document.querySelectorAll('.quiz-option-btn');
+for (var o = 0; o < allOpts.length; o++) {
+allOpts[o].classList.remove('border-[#ffb3d9]', 'bg-[#473a6b]', 'ring-2', 'ring-[#ffb3d9]/50');
+allOpts[o].classList.add('border-[#e9d5ff]/30', 'bg-[#3d325c]');
+}
+document.getElementById('quiz-result').classList.add('hidden');
+document.getElementById('quiz-questions').classList.remove('hidden');
+return;
+}
+});
+
+// ============================================================
+// 10. EVENTOS DE FORMULÁRIOS, BUSCA, ORÁCULO E BACKUP
+// ============================================================
+var searchInput = document.getElementById('mural-search');
+if (searchInput) {
+searchInput.addEventListener('input', function () {
+currentSearch = this.value || '';
+renderMural();
+});
+}
+
+var kuToggle = document.getElementById('ku-only-toggle');
+if (kuToggle) {
+kuToggle.addEventListener('change', function () {
+kuOnly = !!this.checked;
+renderKindle();
+});
+}
+
+var oracleBtn = document.getElementById('btn-oracle-draw');
+if (oracleBtn) {
+oracleBtn.addEventListener('click', function () {
+var levelSel = document.getElementById('oracle-level').value;
+var pool = levelSel === 'Todos' ? books : books.filter(function (b) { return b.level === levelSel; });
+var resultEl = document.getElementById('oracle-result');
+if (!pool.length) return;
+var pick = pool[Math.floor(Math.random() * pool.length)];
+resultEl.innerHTML =
+'<div class="animate-pop p-5 rounded-2xl bg-[#2e2545] border-2 border-[#ffb3d9]/60">' +
+'<div class="flex items-center justify-between gap-2 mb-2">' +
+'<span class="px-2.5 py-0.5 rounded-full text-xs font-bold ' + getLevelBadgeClass(pick.level) + '">' + escapeHtml(pick.level) + '</span>' +
+'<span class="text-xs font-bold text-[#a7f3d0]">' + (pick.ku ? 'Disponível no KU' : 'Confira na Amazon') + '</span>' +
+'</div>' +
+'<h3 class="font-display text-2xl font-bold text-[#fdf4ff]">' + escapeHtml(pick.title) + '</h3>' +
+'<p class="font-hand text-2xl text-[#ffb3d9] mb-2">' + escapeHtml(pick.author) + '</p>' +
+'<p class="text-sm text-[#f3e8ff] leading-relaxed">' + escapeHtml(pick.review) + '</p>' +
+'</div>';
+});
+}
+
+var theoryForm = document.getElementById('theory-form');
+if (theoryForm) {
+theoryForm.addEventListener('submit', function (e) {
+e.preventDefault();
+var book = document.getElementById('theory-book').value.trim();
+var text = document.getElementById('theory-text').value.trim();
+if (!book || !text) return;
+theories.unshift({ id: Date.now(), book: book, text: text });
+safeWriteStorage(STORAGE_KEY_THEORIES, theories);
+theoryForm.reset();
+renderTheories();
+showToast('Teoria presa no quadro!');
+});
+}
+
+var diaryForm = document.getElementById('diary-form');
+if (diaryForm) {
+diaryForm.addEventListener('submit', function (e) {
+e.preventDefault();
+var book = document.getElementById('diary-book').value.trim();
+var page = document.getElementById('diary-page').value.trim();
+var note = document.getElementById('diary-note').value.trim();
+if (!book || !note) return;
+diaryEntries.unshift({ id: Date.now(), book: book, page: page, note: note });
+safeWriteStorage(STORAGE_KEY_DIARY, diaryEntries);
+diaryForm.reset();
+renderDiary();
+showToast('Impressão salva no diário!');
+});
+}
+
+var extSearchBtn = document.getElementById('btn-external-search');
+if (extSearchBtn) {
+extSearchBtn.addEventListener('click', function () {
+var q = document.getElementById('external-search-input').value.trim();
+var out = document.getElementById('external-links-result');
+if (!q) {
+showToast('Digite o nome de um livro ou autora.');
+return;
+}
+var enc = encodeURIComponent(q);
+out.innerHTML =
+'<a target="_blank" rel="noopener noreferrer" href="https://www.skoob.com.br/livro/lista/?busca=' + enc + '" class="scrap-card p-4 text-center hover:border-[#ffb3d9] transition">' +
+'<div class="font-display font-bold text-lg text-[#a7f3d0]">Skoob</div>' +
+'<div class="text-xs text-[#f3e8ff] mt-1">Ver resenhas em português ↗</div>' +
+'</a>' +
+'<a target="_blank" rel="noopener noreferrer" href="https://www.goodreads.com/search?q=' + enc + '" class="scrap-card p-4 text-center hover:border-[#ffb3d9] transition">' +
+'<div class="font-display font-bold text-lg text-[#fde68a]">Goodreads</div>' +
+'<div class="text-xs text-[#f3e8ff] mt-1">Avaliações globais ↗</div>' +
+'</a>' +
+'<a target="_blank" rel="noopener noreferrer" href="https://www.amazon.com.br/s?k=' + enc + '+kindle" class="scrap-card p-4 text-center hover:border-[#ffb3d9] transition">' +
+'<div class="font-display font-bold text-lg text-[#ffb3d9]">Amazon Kindle BR</div>' +
+'<div class="text-xs text-[#f3e8ff] mt-1">Conferir eBook / KU ↗</div>' +
+'</a>';
+});
+}
+
+var exportBtn = document.getElementById('btn-export-json');
+if (exportBtn) {
+exportBtn.addEventListener('click', function () {
+var payload = {
+app: 'Clube do Desconforto',
+version: 5,
+exportedAt: new Date().toISOString(),
+books: books,
+theories: theories,
+diaryEntries: diaryEntries
+};
+var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+var url = URL.createObjectURL(blob);
+var a = document.createElement('a');
+a.href = url;
+a.download = 'clube-do-desconforto-backup.json';
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+URL.revokeObjectURL(url);
+showToast('Backup .json exportado!');
+});
+}
+
+var importInput = document.getElementById('input-import-json');
+if (importInput) {
+importInput.addEventListener('change', function () {
+var file = this.files && this.files[0];
+if (!file) return;
+var reader = new FileReader();
+reader.onload = function (ev) {
+try {
+var data = JSON.parse(String(ev.target.result));
+if (Array.isArray(data.books)) {
+books = data.books;
+safeWriteStorage(STORAGE_KEY_BOOKS, books);
+}
+if (Array.isArray(data.theories)) {
+theories = data.theories;
+safeWriteStorage(STORAGE_KEY_THEORIES, theories);
+}
+if (Array.isArray(data.diaryEntries)) {
+diaryEntries = data.diaryEntries;
+safeWriteStorage(STORAGE_KEY_DIARY, diaryEntries);
+}
+renderMural();
+renderKindle();
+renderTheories();
+renderDiary();
+showToast('Backup importado com sucesso!');
+} catch (err) {
+showToast('Arquivo .json inválido.');
+}
+};
+reader.readAsText(file);
+this.value = '';
+});
+}
+
+// ============================================================
+// 11. INICIALIZAÇÃO
+// ============================================================
+initTheme();
+renderMural();
+renderAuthors();
+renderKindle();
+renderTheories();
+renderDiary();
+renderDossier();
+})();
+</script>
+</body>
+</html>
